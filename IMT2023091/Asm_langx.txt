@@ -1,0 +1,20 @@
+LOAD$16;              //65     //   n stored at 32 sum stored at 33 0 stored at 16 10 stored at 17
+COMPARE_1$32;               // from 16 to 32 there are free buffers
+STORE$18;             //66
+LOAD$16;
+COMPARE_2$32;         //67
+OR$18;
+NOT$;                 //68    //compare with value of n and store appropriate result in ac 1 if greter 0 if equal to
+JUMP_R+1$72;                //unable to break out of the loop
+LOAD$32;              //69   AC = n
+DIV$17;                    // AC = n % 10, MQ = n / 10
+ADD$33;               //70   AC = remainder + sum
+STORE$33;                  // sum = AC
+LOAD_MQ$;             //71   AC = n / 10
+STORE$32;                  // n = AC
+JUMP_L$65;            //72
+LOAD$33;               
+END$64;               //73   
+ 
+ 
+ 
